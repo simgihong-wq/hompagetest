@@ -187,7 +187,7 @@
 
       <div class="actions">
         <button type="submit" class="btn">신청서 제출하고 카카오톡으로 이동</button>
-        <a href="https://open.kakao.com/o/swGOx7ti" class="btn btn-secondary" target="_blank" rel="noreferrer">바로 카카오톡 문의</a>
+        <a href="index.html" class="btn btn-secondary">메인 페이지 보기</a>
       </div>
       <p id="form-status" class="status" aria-live="polite"></p>
     </form>
@@ -196,12 +196,17 @@
   <script>
     const form = document.querySelector("#application-form");
     const statusText = document.querySelector("#form-status");
-    const kakaoUrl = "https://open.kakao.com/o/swGOx7ti";
-    const formEndpoint = "https://formspree.io/f/xwvzeeen";
+    const kakaoUrl = "index.html";
+    const formEndpoint = "YOUR_FORM_ENDPOINT";
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       statusText.textContent = "신청서를 전송하고 있습니다...";
+
+      if (formEndpoint === "YOUR_FORM_ENDPOINT") {
+        statusText.textContent = "데모 버전입니다. 실제 운영 시 폼 수신 엔드포인트를 연결합니다.";
+        return;
+      }
 
       const payload = Object.fromEntries(new FormData(form).entries());
       payload._subject = `[홈페이지 제작 신청] ${payload["업체명 / 브랜드명"]}`;
