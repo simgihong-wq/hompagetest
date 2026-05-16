@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홈페이지 제작 신청서 | 홈페이지여기.COM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eef3ff;
+      --text: #1f1f1f;
+      --muted: #676d78;
+      --line: #e4e6eb;
+      --accent: #2f6bff;
+      --accent-dark: #2459da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(860px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 24px 0; }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo { font-size: 22px; font-weight: 700; }
+    .back-link { color: var(--muted); font-size: 14px; font-weight: 500; }
+    main { padding: 18px 0 72px; }
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.3;
+    }
+    .hero p { margin: 0 0 24px; color: var(--muted); }
+    form {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .field + .field { margin-top: 20px; }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .hint {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+    }
+    input { min-height: 48px; padding: 0 14px; }
+    textarea { min-height: 118px; padding: 14px; resize: vertical; }
+    .notice {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: #40506a;
+      font-size: 14px;
+    }
+    .notice p { margin: 0; }
+    .notice p + p { margin-top: 8px; }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+    }
+    .status {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 640px) {
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      h1 { font-size: 28px; }
+      form { padding: 20px; }
+      .actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">홈페이지여기.COM</div>
+      <a href="index.html" class="back-link">메인으로 돌아가기</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">홈페이지 제작 신청서</span>
+      <h1>원하시는 홈페이지 방향을 알려주세요</h1>
+      <p>작성해주신 내용은 이메일로 접수되고, 카카오톡 오픈채팅에서 이어서 안내드립니다.</p>
+    </section>
+
+    <form id="application-form">
+      <div class="field">
+        <label for="brand">1. 업체명 / 브랜드명</label>
+        <input id="brand" name="업체명 / 브랜드명" required />
+      </div>
+      <div class="field">
+        <label for="industry">2. 업종</label>
+        <input id="industry" name="업종" required />
+      </div>
+      <div class="field">
+        <label for="mood">3. 원하시는 사이트 분위기 <span class="hint">감성적인 / 귀여운 / 미니멀 / 고급스러운 등</span></label>
+        <input id="mood" name="원하시는 사이트 분위기" required />
+      </div>
+      <div class="field">
+        <label for="reference">4. 참고 사이트 <span class="hint">원하는 느낌의 링크를 첨부해주세요.</span></label>
+        <input id="reference" name="참고 사이트" type="url" placeholder="https://" />
+      </div>
+      <div class="field">
+        <label for="contents">5. 홈페이지에 들어갈 내용 <span class="hint">예: 브랜드 소개, 상품 소개, 문의하기, 스마트스토어 연결</span></label>
+        <textarea id="contents" name="홈페이지에 들어갈 내용" required></textarea>
+      </div>
+      <div class="field">
+        <label for="assets">6. 사용하실 자료 <span class="hint">로고 / 상품 이미지 / 사진 등</span></label>
+        <textarea id="assets" name="사용하실 자료" required></textarea>
+      </div>
+      <div class="field">
+        <label for="contact">7. 연락처 / SNS</label>
+        <input id="contact" name="연락처 / SNS" required />
+      </div>
+      <div class="field">
+        <label for="requests">8. 기타 요청사항</label>
+        <textarea id="requests" name="기타 요청사항"></textarea>
+      </div>
+
+      <div class="notice">
+        <p>※ 현재 포트폴리오 목적의 제작으로 진행 중이며, 작업 결과물은 추후 포트폴리오로 활용될 수 있습니다.</p>
+        <p>※ 홈페이지 제작은 기본 무료이지만, 기능에 따라 추가금이 발생할 수 있습니다.</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">신청서 제출하고 카카오톡으로 이동</button>
+        <a href="https://open.kakao.com/o/swGOx7ti" class="btn btn-secondary" target="_blank" rel="noreferrer">바로 카카오톡 문의</a>
+      </div>
+      <p id="form-status" class="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.querySelector("#application-form");
+    const statusText = document.querySelector("#form-status");
+    const kakaoUrl = "https://open.kakao.com/o/swGOx7ti";
+    const formEndpoint = "https://formspree.io/f/xwvzeeen";
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      statusText.textContent = "신청서를 전송하고 있습니다...";
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload._subject = `[홈페이지 제작 신청] ${payload["업체명 / 브랜드명"]}`;
+
+      try {
+        const response = await fetch(formEndpoint, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          throw new Error("submit_failed");
+        }
+
+        statusText.textContent = "신청서가 이메일로 접수되었습니다. 카카오톡 오픈채팅으로 이동합니다.";
+        window.location.href = kakaoUrl;
+      } catch (error) {
+        statusText.textContent = "전송 중 문제가 생겼습니다. 카카오톡 오픈채팅으로 바로 문의해주세요.";
+      }
+    });
+  </script>
+</body>
+</html>
